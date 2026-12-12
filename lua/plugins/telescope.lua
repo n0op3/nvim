@@ -10,6 +10,9 @@ return {
         },
         opts = {
             pickers = {
+                man_pages = {
+                    sections = { "ALL" },
+                },
                 buffers = {
                     mappings = {
                         i = {

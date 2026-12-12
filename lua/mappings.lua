@@ -39,6 +39,7 @@ map("n", "<leader>ff", telescope.find_files, { desc = "Telescope find files" })
 map("n", "<leader>b", telescope.buffers, { desc = "Telescope buffers" })
 map("n", "<leader>gf", telescope.live_grep, { desc = "Find string" })
 map("n", "<leader>gc", telescope.current_buffer_fuzzy_find, { desc = "Grep current buffer" })
+map("n", "<leader>mp", telescope.man_pages, { desc = "Find man pages" })
 map("n", "<leader>fb", function()
     telescope.buffers({ sort_lastused = true })
 end, { desc = "Find buffers" }
