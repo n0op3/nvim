@@ -1,4 +1,7 @@
-vim.lsp.enable({ "clangd", "gdscript" })
+vim.lsp.config['clangd'] = {
+    cmd = { 'clangd', '--background-index', '--clang-tidy' },
+}
+vim.lsp.enable("clangd")
 
 vim.api.nvim_create_user_command('RustSetAllFeatures', function()
     local clients = vim.lsp.get_clients({ name = 'rust-analyzer' })
