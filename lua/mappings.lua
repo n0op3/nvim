@@ -46,7 +46,8 @@ end, { desc = "Find buffers" }
 )
 map("n", "<leader>fm", telescope.marks, { desc = "Find marks" })
 map("n", "<leader>fr", telescope.registers, { desc = "Find registers" })
-map("n", "<leader>ft", "<CMD>TodoTelescope<CR>", { desc = "Find todos" })
+map("n", "<leader>ft", "<CMD>TodoTelescope keywords=TODO,FIX,FIXME<CR>", { desc = "Find todos" })
+map("n", "<leader>fn", "<CMD>TodoTelescope<CR>", { desc = "Find all notes" })
 
 -- LSP
 map("n", "<leader>rx", telescope.lsp_references, { desc = "LSP references" })
