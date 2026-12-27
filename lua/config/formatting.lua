@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     pattern = "*",
     callback = function()
         if vim.g.lsp_formatting_enabled then
-            local clients = vim.lsp.get_active_clients({ bufnr = 0 })
+            local clients = vim.lsp.get_clients({ bufnr = 0 })
             for _, client in ipairs(clients) do
                 if client.server_capabilities.documentFormattingProvider then
                     vim.lsp.buf.format({ bufnr = 0 })
