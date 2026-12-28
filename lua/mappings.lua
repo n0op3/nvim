@@ -59,7 +59,7 @@ end, { desc = "Code actions" }
 )
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration", noremap = true })
-map("n", "<leader>bf", "<CMD>ToggleFormatting<CR>", { desc = "Toggle LSP formatting for the current buffer" })
+map("n", "<leader>bf", "<CMD>FormatToggle<CR>", { desc = "Toggle LSP formatting for the current buffer" })
 map("n", "<leader>cs", function()
     require("telescope").extensions.aerial.aerial()
 end, { desc = "Code symbols" }
