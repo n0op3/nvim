@@ -58,6 +58,10 @@ map("n", "<leader>fm", telescope.marks, { desc = "Find marks" })
 map("n", "<leader>fr", telescope.registers, { desc = "Find registers" })
 map("n", "<leader>ft", "<CMD>TodoTelescope keywords=TODO,FIX,FIXME<CR>", { desc = "Find todos" })
 map("n", "<leader>fn", "<CMD>TodoTelescope<CR>", { desc = "Find all notes" })
+map("n", "<leader>fa", function()
+    require('grug-far').open()
+end
+, { desc = "Find and replace with grug" })
 
 -- LSP
 map("n", "<leader>rx", telescope.lsp_references, { desc = "LSP references" })
