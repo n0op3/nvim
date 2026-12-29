@@ -35,9 +35,19 @@ map("n", "<leader>v", "<C-W>v", { noremap = true })
 map("n", "<leader>h", "<C-W>s", { noremap = true })
 
 -- Search
-map("n", "<leader>ff", telescope.find_files, { desc = "Telescope find files" })
+map("n", "<leader>ff", function() telescope.find_files({ hidden = true }) end, { desc = "Telescope find files" })
 map("n", "<leader>b", telescope.buffers, { desc = "Telescope buffers" })
-map("n", "<leader>gf", telescope.live_grep, { desc = "Find string" })
+map("n", "<leader>gf",
+    function()
+        telescope.live_grep({
+            additional_args = {
+                "--hidden",
+                "--glob", "!.git/",
+                "--glob", "!.jj/",
+            }
+        })
+    end,
+    { desc = "Telescope grep files" })
 map("n", "<leader>gc", telescope.current_buffer_fuzzy_find, { desc = "Grep current buffer" })
 map("n", "<leader>mp", telescope.man_pages, { desc = "Find man pages" })
 map("n", "<leader>fb", function()
